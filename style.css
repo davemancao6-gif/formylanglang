@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora&display=swap');
+:root{--sky:#1d3461;--deep:#0f1f40;--paper:#fffdf7;--ink:#2b2a33;--red:#b3203a;--gold:#f3c969;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--deep)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--sky:#142548;--deep:#081127;--paper:#f4efe3}}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,var(--sky),var(--deep));font-family:Lora,Georgia,serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+#env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;background:var(--red);border:0;border-radius:6px;cursor:pointer;padding:0}
+#env::before{content:"";position:absolute;inset:0 0 40% 0;background:#8f162c;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--red);font-size:32px;line-height:64px}
+#hint{position:absolute;left:0;right:0;bottom:-44px;color:#fff;font:18px Lora,serif}
+#letter{display:none;position:relative;margin:24px 16px;max-width:460px;padding:32px 26px;background:var(--paper);color:var(--ink);border-radius:6px;line-height:1.8;animation:rise 1s ease}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+h1{font:600 2.2rem/1.2 'Dancing Script',cursive;color:var(--red);margin:0 0 12px}
+.sign{font:600 1.6rem 'Dancing Script',cursive;text-align:right;color:var(--red)}
+#snow b{position:absolute;bottom:-40px;font-size:22px;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+.row{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.row button{font-size:34px;background:none;border:2px dashed var(--red);border-radius:14px;padding:8px 14px;cursor:pointer}
+.center{text-align:center;min-height:3.6em}
+#yes{font:600 1.4rem 'Dancing Script',cursive;background:var(--red);color:#fff;border:0;border-radius:30px;padding:10px 26px;cursor:pointer}
+.top{text-align:center;font-size:30px}
+@media (prefers-reduced-motion:reduce){#snow{display:none}#letter{animation:none}}
+details{border-top:2px dashed var(--red);padding:10px 0;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--red);font:600 1.5rem 'Dancing Script',cursive}
+img{max-width:100%;border-radius:8px}.pair{display:flex;gap:8px;align-items:flex-start}.pair img{width:calc(50% - 4px)}.pair img.kid{aspect-ratio:3/4;object-fit:cover}
+#mute{display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:22px;border:0;border-radius:50%;width:46px;height:46px;background:var(--gold);z-index:5}
+.pair:has(.kid){position:relative;gap:4px;background:#fff;padding:10px 10px 46px;border:1px solid var(--gold);box-shadow:0 6px 18px #0004;transform:rotate(-1.5deg)}
+.pair:has(.kid) img{width:calc(50% - 2px);border-radius:2px}
+.pair:has(.kid)::before{content:'♥';position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:44px;color:var(--red);text-shadow:0 0 6px #fff}
+.pair:has(.kid)::after{content:'Little you & little me';position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 1.4rem 'Dancing Script',cursive;color:var(--red)}
+.song{display:inline-block;background:#2f5fc4;color:#fff;text-decoration:none;border-radius:30px;padding:10px 20px}
+#letter{box-sizing:border-box;width:calc(100% - 24px);margin:20px 12px 80px;padding:28px 20px}
+#letter h1{text-align:center;margin:32px 0 14px}#letter h1:first-of-type{margin-top:8px}
+#letter p{margin:0 0 14px}#letter .center{min-height:0}#letter #gift{min-height:3.6em}
+.pair{margin:0 0 14px}.pair img{min-width:0;height:auto}
+details{margin:0}details>img,details .pair{margin:12px 0}details>img{display:block;width:100%}
+summary{text-align:center;padding:4px 0}.row{flex-wrap:wrap}.sign{margin-top:20px}
+#mute{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;width:40px;height:40px;font-size:18px}
+#letter #gift{min-height:1.8em;margin:0}.row{margin-bottom:8px}#letter .pair+.center{font-size:.92rem}
+
+body{display:block;height:auto;min-height:100vh}
+#env{display:block;margin:35vh auto 60px}
+#letter{margin:20px auto 80px}
